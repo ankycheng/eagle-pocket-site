@@ -7,6 +7,8 @@
 
     <title>Privacy Policy — Eagle Pocket</title>
     <meta name="description" content="Eagle Pocket privacy policy.">
+    <link rel="alternate" hreflang="en" href="./">
+    <link rel="alternate" hreflang="zh-Hant" href="zh-hant/">
 
     <!-- Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
@@ -19,7 +21,7 @@
     <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -54,13 +56,15 @@
     <div class="page-wrapper">
         <article class="page-content">
             <h1>Privacy Policy</h1>
-            <p><strong>Effective Date:</strong> 2026-10-18<br>
+            <p class="lang-switch"><strong>English</strong> · <a href="zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></p>
+            <p><strong>Effective Date:</strong> Upon publication<br>
+            <strong>Last Updated:</strong> December 10, 2026<br>
             <strong>Application:</strong> Eagle Pocket (iOS)</p>
 
             <h2>Our Commitment to Your Privacy</h2>
-            <p>The Eagle Pocket iOS Application processes your library data on your device. Its library synchronization does not route content through a developer-operated backend, and we do not sell your library data or use it for advertising. This policy describes this Application's data flow, not unrelated applications or services.</p>
-            <p>The Application works with Eagle library folders located on your device or in your connected storage. Integration with Google Drive is entirely <strong>optional</strong> and used only if you choose to connect your Google account.</p>
-            <p>This policy describes the Google Drive <strong>read-only release</strong>. Earlier versions could request Drive write access for import or editing features; see the historical-version note in Section 2. Libraries opened through iOS Files may still support editing and photo import, subject to the storage provider's capabilities.</p>
+            <p>Eagle Pocket processes library data on your device. Library synchronization does not route content through a developer-operated backend. We do not sell library data or use it for advertising.</p>
+            <p>The Application works with Eagle library folders located on your device, in your connected storage, or on your own network server. Integration with Google Drive is entirely <strong>optional</strong> and used only if you choose to connect your Google account.</p>
+            <p>The Application does not automatically send your images, file names, folders, tags or notes to us. Versions with Sentry configured send diagnostic reports and can share daily usage statistics as described in <strong>Section 4. Diagnostics and Usage Statistics</strong>.</p>
 
             <hr>
 
@@ -100,12 +104,12 @@
                 <li>Deleting the app, rather than merely offloading it, removes its local app container. Previously exported files and copies held in device, cloud, or storage-provider backups may remain and must be managed separately.</li>
             </ul>
 
-            <p><strong>Note:</strong> The practices described in this section apply only when you use the Application with files accessed through the iOS Files app. If you choose to connect Google Drive, the data handling practices are described separately in <strong>Section 2. Optional Google Drive Integration</strong>.</p>
+            <p><strong>Note:</strong> The practices described in this section apply only when you use the Application with files accessed through the iOS Files app. See <strong>Section 2. Optional Google Drive Integration</strong> for Google Drive and <strong>Section 3. Built-in SMB Connection (Beta)</strong> for built-in SMB.</p>
 
             <hr>
 
             <h2>2. Optional Google Drive Integration</h2>
-            <p>If you choose to connect your Google account, the read-only release uses Google Sign-In for authentication and requests the following additional Drive permission:</p>
+            <p>If you choose to connect your Google account, the read-only Google Drive (Beta) integration uses Google Sign-In for authentication and requests the following additional Drive permission:</p>
             <ul>
                 <li><strong>https://www.googleapis.com/auth/drive.readonly</strong> — to read metadata and contents of files and folders accessible to your Google account. This is a broad Drive read permission, not a permission limited by Google to one selected folder.</li>
             </ul>
@@ -130,7 +134,7 @@
             <h3>Data Storage &amp; Protection</h3>
             <ul>
                 <li>The Application stores downloaded metadata, thumbnails, originals, file-ID mappings, and imported database records in its local app container to provide library features.</li>
-                <li>Earlier installed versions or migration builds may have left separate <strong>local recovery copies</strong>. Those existing copies may remain in the app container; this release does not create a separate recovery archive during synchronization. Recovery copies are not uploaded to an Eagle Pocket server.</li>
+                <li>Earlier installed versions or migration builds may have left separate <strong>local recovery copies</strong>. The Application may also create local recovery copies to protect data from older versions before certain cleanup operations. Recovery copies stay in the app container and are never uploaded to an Eagle Pocket server.</li>
                 <li>Local changes left pending by an earlier write-enabled version are retained for affected items during synchronization. This read-only release does not upload those changes to Google Drive.</li>
                 <li>The Application relies on standard iOS protections for its local container rather than making an absolute security or app-specific encryption guarantee.</li>
                 <li>Local files, database records, and recovery copies may be included in device or cloud backups according to your operating-system and backup-provider settings. This does not change the read-only behavior of the direct Google Drive integration.</li>
@@ -141,7 +145,7 @@
                 <li>Active downloaded files, imported metadata, settings, and browsing/search state are retained locally for Application functionality. Signing out or a failed sign-in does not delete these copies.</li>
                 <li><strong>Clear Cache</strong> attempts to remove active downloaded files and designated image caches; cleanup failures can leave local files. It does not clear the imported database, sign-in authorization, or separate recovery copies left by earlier versions. Cache clearing is blocked when recorded pending Google Drive changes exist, to protect local work. A successful sync may be needed to rebuild downloaded metadata and file mappings before originals can be downloaded again.</li>
                 <li><strong>Delete Library</strong> removes the library's Application database record and associated imported records and attempts to remove its active file cache. It does not revoke Google authorization or remove source files from Drive; cleanup errors can leave local files.</li>
-                <li><strong>Existing recovery copies from earlier versions are not cleared by Clear Cache or Delete Library.</strong> This release provides no automatic expiration or in-app purge for those copies; they may remain in the app container until you delete the app. Do not treat either control as complete deletion of all Google-derived local data.</li>
+                <li><strong>Existing recovery copies from earlier versions are not cleared by Clear Cache or Delete Library.</strong> These copies may remain in the app container until you delete the app. This release provides no automatic expiration or in-app purge for them.</li>
                 <li>Save any unsynced local work from an earlier version before deleting a library or the app. Deleting a library removes its associated local records and attempts to remove its active file cache; this read-only release cannot first upload pending changes to Drive.</li>
                 <li>Deleting the app removes its local app container, but does not delete files you exported, data still in Google Drive, or copies in operating-system or provider backups. Backup copies may persist or be restored according to those services and your settings.</li>
                 <li>The Application does not retain your Drive library on a developer-operated backend. Google's sign-in SDK manages local session credentials; app removal is not a substitute for revoking Google's authorization.</li>
@@ -150,33 +154,88 @@
 
             <hr>
 
-            <h2>3. Analytics and Crash Reports</h2>
-            <p>Eagle Pocket does not include a separate third-party analytics or crash-reporting integration for library content. Depending on your iOS diagnostic settings, Apple may collect or provide diagnostic reports under its own platform policies. Review the data you choose to include when contacting support. Never send passwords or authorization credentials. Include private library files only if you intentionally want to share them.</p>
+            <h2>3. Built-in SMB Connection (Beta)</h2>
+            <p>The Application can connect directly to a network server (for example a NAS) that you own or are allowed to use, without going through the Files app. This is optional and applies only to libraries that you add with the built-in SMB source.</p>
+
+            <h3>Data Accessed</h3>
+            <ul>
+                <li>The connection is made <strong>directly from your device to the server you enter</strong>. Library content does not pass through an Eagle Pocket synchronization server.</li>
+                <li>The Application reads the folder list of the share and the files of the Eagle library folder you select. Access is <strong>read-only</strong>: the Application does not create, change or delete anything on the server.</li>
+                <li>To reach a server on your local network, iOS asks for your permission to access the local network. You can change this at any time in the iOS Settings app.</li>
+            </ul>
+
+            <h3>Data Storage &amp; Protection</h3>
+            <ul>
+                <li>The server address, port, share name, library folder path, user name and (if you entered one) domain are stored in the Application's database on your device, so that the library can be opened and synchronized again.</li>
+                <li>The password is stored <strong>only in the iOS Keychain</strong> on this device. It is not synchronized through iCloud Keychain and cannot be restored onto a different device. It is never written to the database or to diagnostics reports.</li>
+                <li>Copies of the library's images and metadata are stored in the Application's sandbox on your device, as with any other library.</li>
+            </ul>
+
+            <h3>Data Sharing</h3>
+            <ul>
+                <li>The Application does not transmit the server address, share name, user name or password to us or to any third party. They are sent only to the server you entered, as part of connecting and signing in to it.</li>
+            </ul>
+
+            <h3>Data Retention &amp; Deletion</h3>
+            <ul>
+                <li>Deleting a library removes its saved connection details from the Application database and attempts to remove the cached files. The Application also attempts to remove the Keychain password if no other library uses the same server and account. Deleting the Application removes its local container; exported files and backups may remain.</li>
+                <li>You can switch the built-in SMB source off in the Application's Settings. While it is off, the Application makes no SMB connections.</li>
+            </ul>
 
             <hr>
 
-            <h2>4. Third-Party Services</h2>
-            <p>Services involved in the features you choose can include:</p>
+            <h2>4. Diagnostics and Usage Statistics</h2>
+            <p>The Application contains no advertising and does not track you across apps or websites.</p>
+
+            <h3>Reports Sent to Sentry</h3>
+            <p>To find and fix problems, versions of the Application that include a Sentry configuration send diagnostic reports to Sentry (Functional Software, Inc.), our error-monitoring provider. Versions built without that configuration never start this component and send nothing. You can check which applies to your copy: a diagnostics report exported from the Application's Settings states whether crash reporting is on or off.</p>
+            <p>When reporting is on, the following is sent:</p>
             <ul>
-                <li><strong>Google Sign-In and Google Drive APIs</strong> — optional authentication and direct read-only Drive access.</li>
-                <li><strong>iOS Files and your selected storage provider</strong> — access and, where supported, writing to selected Files libraries.</li>
-                <li><strong>iOS sharing, diagnostics, and backup services</strong> — used according to your explicit actions or operating-system settings and the relevant provider's policies.</li>
+                <li><strong>Crash reports</strong>, including reports that the Application stopped responding or was closed by iOS: the technical details of the error and the sequence of program functions that led to it.</li>
+                <li><strong>Sync error reports</strong>: the step at which a sync stopped, the category of the error and its numeric system codes, the kind of source, whether it was the first import, and how many items had been processed out of how many.</li>
+                <li><strong>With each report</strong>: the Application's version and build, the iOS version, the device model, the screen size, memory and storage figures, the system language, region and time zone, and a short list of technical events inside the Application (such as moving to the background).</li>
+            </ul>
+            <p>The reports are designed not to contain your images, file names, folder paths, library names, server addresses, share names, account names or passwords. The Application does not add your name, email address, device name or IP address to a report, it removes the installation and device identifiers that the reporting component would otherwise attach, and before a report leaves your device its text is filtered on the device to remove file paths, web and server addresses, account names and the names of your libraries. As with any internet connection, Sentry's servers receive the report from your current IP address.</p>
+            <p>The reports are not linked to your identity or used for tracking or advertising. Sentry processes them on our behalf under its own <a href="https://sentry.io/privacy/">privacy policy</a>. Crash and sync error reporting is enabled in versions with a Sentry configuration.</p>
+
+            <h3>Daily Usage Statistics</h3>
+            <p>When Sentry is configured and sharing is enabled, the Application sends Sentry at most one usage record per installation per local calendar day of use. We use these records to understand which library sources people use. Each record contains the date, the month the Application was first opened with this feature, a library count range, and whether each source (SMB, Google Drive and Files) is configured and had a successful sync in the previous 24 hours. It also includes the Application version and build. The record contains no account, installation or device identifier, library name or content. Sentry receives the connection from your current IP address.</p>
+            <p><strong>Share anonymous usage statistics</strong> is on by default. You can turn it off in Settings or on the first-launch source selection screen to stop sharing usage statistics.</p>
+
+            <h3>Diagnostics That Stay on Your Device</h3>
+            <ul>
+                <li>iOS provides the Application with diagnostics about crashes, hangs and unusual CPU or disk use (MetricKit). The Application keeps a small number of the most recent ones in its own storage on your device. The Application never uploads them.</li>
+                <li>You can create a <strong>diagnostics report</strong> in the Application's Settings. It is a text file containing the Application and iOS versions, the status and last error of each library's sync, and a summary of the iOS diagnostics above. It contains no file paths, file names, library names, server addresses, share names, accounts, passwords or tokens. It leaves your device only if you choose to share it, for example by sending it to us.</li>
+            </ul>
+
+            <h3>Apple</h3>
+            <p>If you opt in through iOS system settings, Apple may provide anonymized, aggregated crash reports. These reports cannot be used to personally identify you.</p>
+
+            <hr>
+
+            <h2>5. Third-Party Services</h2>
+            <p>Services involved in the Application include:</p>
+            <ul>
+                <li><strong>Google Drive and Google Sign-In (via Google APIs)</strong> – optional, used only if you connect your Google account.</li>
+                <li><strong>Sentry (Functional Software, Inc.)</strong> – error monitoring and optional daily usage statistics in versions with a Sentry configuration, as described in Section 4.</li>
+                <li><strong>iOS Files, storage providers, and iOS sharing, diagnostics and backup services</strong> – used according to your choices, system settings, and provider policies.</li>
             </ul>
             <p>Our use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the <strong>Limited Use requirements</strong>.</p>
+            <p>Servers that you connect to yourself (a network share opened through the Files app or through the built-in SMB connection) are under your control or that of their operator, and are not services of ours.</p>
 
             <hr>
 
-            <h2>5. Children's Privacy</h2>
-            <p>Connecting a Google account is optional and is subject to Google's account eligibility requirements. We do not knowingly seek personal information from children under 13. If you are a parent or guardian and believe a child has provided personal information to us, please contact us using the address below.</p>
+            <h2>6. Children's Privacy</h2>
+            <p>Connecting a Google account is optional and subject to Google's account eligibility requirements. We do not knowingly seek personal information from children under 13. Parents or guardians who believe a child provided personal information to us can contact us at the address below.</p>
 
             <hr>
 
-            <h2>6. Changes to This Privacy Policy</h2>
+            <h2>7. Changes to This Privacy Policy</h2>
             <p>We may update our Privacy Policy from time to time. Updates will be posted on this page, and changes become effective immediately upon posting. You are encouraged to review this Privacy Policy periodically.</p>
 
             <hr>
 
-            <h2>7. Contact Us</h2>
+            <h2 id="contact">8. Contact Us</h2>
             <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
             <p><strong>Email:</strong> <a href="mailto:ankycheng@gmail.com">ankycheng@gmail.com</a></p>
         </article>

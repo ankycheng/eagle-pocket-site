@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>支援 — Eagle Pocket</title>
+    <meta name="description" content="Eagle Pocket 支援與常見問題。">
+    <link rel="alternate" hreflang="en" href="../">
+    <link rel="alternate" hreflang="zh-Hant" href="./">
+
+    <!-- Icons -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png">
+
+    <!-- Smart App Banner (uncomment after App Store launch) -->
+    <!-- <meta name="apple-itunes-app" content="app-id=6751750244"> -->
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body>
+    <!-- Animated Background Orbs -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Glass Nav -->
+    <header class="glass-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="../../"><img class="headerIcon" src="../../assets/appicon.png" alt="Eagle Pocket"></a>
+                <p class="headerName">Eagle Pocket</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="../../support/zh-hant/">支援</a></li>
+                    <li><a href="../../privacypolicy/zh-hant/">隱私權</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        <article class="page-content">
+            <h1>支援</h1>
+            <p class="lang-switch"><a href="../" lang="en" hreflang="en">English</a> · <strong>繁體中文</strong></p>
+
+            <h2>常見問題</h2>
+            <ul>
+                <li><a href="#add-library">如何加入我的 Eagle 圖庫？</a></li>
+                <li><a href="#google-drive">如何連結 Google 雲端硬碟？</a></li>
+                <li><a href="#built-in-smb">如何用內建 SMB（Beta）加入 NAS 上的圖庫？</a></li>
+                <li><a href="#files-zero-images">透過「檔案」加入 NAS 上的圖庫後，為什麼顯示 0 張圖片？</a></li>
+                <li><a href="#sync-failed">圖庫沒有同步，或同步失敗了，該怎麼辦？</a></li>
+                <li><a href="#sync-resume">同步被中斷時會怎麼樣？</a></li>
+                <li><a href="#diagnostics-report">如何匯出診斷報告？</a></li>
+                <li><a href="#presentation">如何以全螢幕展示圖片？</a></li>
+                <li><a href="#offline">如何讓資料夾可以離線使用？</a></li>
+                <li><a href="#read-only">Eagle Pocket 會更動我的圖庫嗎？</a></li>
+                <li><a href="#clear-cache">如何清除快取？</a></li>
+                <li><a href="#remove-library">登出、撤銷授權或刪除圖庫後會怎樣？</a></li>
+            </ul>
+
+            <hr>
+
+            <h3 id="add-library">如何加入我的 Eagle 圖庫？</h3>
+            <p>第一次打開 App 時，請選擇圖庫所在的位置：<strong>瀏覽檔案</strong>、<strong>Google 雲端硬碟</strong>或 <strong>SMB／NAS</strong>。</p>
+            <p>之後要再加入其他圖庫：</p>
+            <ol>
+                <li>在主畫面點一下左上角的按鈕（或從螢幕左側邊緣向右滑），打開圖庫列表。</li>
+                <li>點一下<strong>圖庫</strong>旁邊的 <strong>+</strong> 按鈕，會打開<strong>加入新圖庫</strong>畫面。</li>
+                <li>選擇<strong>來源</strong>：<strong>Files</strong>（檔案）、<strong>Google 雲端硬碟（Beta）</strong>或 <strong>SMB（Beta）</strong>。</li>
+                <li>選好圖庫後，點一下<strong>匯入</strong>。</li>
+            </ol>
+            <p>選擇 <strong>Files</strong> 時，請點一下<strong>瀏覽 Eagle 圖庫</strong>，並選取名稱以 <code>.library</code> 結尾的資料夾。資料夾可以位於 iPhone 或 iPad 本機、iCloud 雲碟、外接磁碟，或是你已在「檔案」App 中連線的網路共享。如果使用的是速度較慢的外接或網路儲存裝置，建議保持開啟<strong>將圖片下載到本機</strong>。</p>
+
+            <h3 id="google-drive">如何連結 Google 雲端硬碟？</h3>
+            <p>加入圖庫時，選擇 <strong>Google 雲端硬碟（Beta）</strong>作為來源。系統會請你登入 Google 帳號並授予唯讀存取權，接著你就可以在 Eagle Pocket 中瀏覽雲端硬碟並選取 Eagle 圖庫資料夾。</p>
+            <p>Google 雲端硬碟支援仍在測試中，而且是<strong>唯讀</strong>的：Eagle Pocket 只會顯示圖庫，不會把照片匯入其中，也不會更動你雲端硬碟裡的任何內容。</p>
+            <p>唯讀權限涵蓋你的 Google 帳號可存取的檔案與資料夾。Eagle Pocket 會從你選取的資料夾下載圖庫內容。如果你曾授予舊版寫入權限，可能需要先移除這項授權，再重新連結。</p>
+
+            <h3 id="built-in-smb">如何用內建 SMB（Beta）加入 NAS 上的圖庫？</h3>
+            <p>內建 SMB 會從你的裝置直接連線到 NAS 或共用電腦，不經由「檔案」App。這是 Beta 功能，預設為開啟。</p>
+            <ol>
+                <li>打開<strong>加入新圖庫</strong>（見上一題），並選擇 <strong>SMB（Beta）</strong> 作為來源。若是第一次啟動，請選擇 <strong>SMB／NAS</strong>。</li>
+                <li>點一下 <strong>SMB 圖庫</strong>（<strong>設定⋯</strong>）。</li>
+                <li>在<strong>伺服器</strong>區段輸入伺服器名稱或 IP 位址、連接埠（留空即使用預設的 445）、共享資料夾，以及圖庫在該共享資料夾中的路徑，例如 <code>Design/My.library</code>。你也可以把 <code>smb://nas.local/Share/My.library</code> 這樣的位址直接貼到伺服器欄位，其他欄位會自動填好。</li>
+                <li>在<strong>帳號</strong>區段輸入伺服器的使用者名稱與密碼。網域可以不填。</li>
+                <li>點一下<strong>測試連線</strong>。當畫面顯示已在此路徑找到 Eagle 圖庫後，點一下<strong>使用</strong>，再點<strong>匯入</strong>。</li>
+            </ol>
+            <p>使用前請留意：</p>
+            <ul>
+                <li><strong>唯讀。</strong>Eagle Pocket 只會從伺服器讀取資料，並把圖庫的副本下載到你的裝置，絕不會更動伺服器上的檔案。可以的話，請使用只有讀取權限的帳號登入。</li>
+                <li><strong>請在你信任的網路上使用。</strong>內建連線只支援 SMB 2.0 與 2.1，連線沒有加密，也不會驗證伺服器的回應。要求加密的共享資料夾無法使用。</li>
+                <li><strong>必須輸入使用者名稱與密碼。</strong>不支援訪客（guest）存取。</li>
+                <li><strong>區域網路權限。</strong>iOS 會詢問是否允許 Eagle Pocket 尋找區域網路上的裝置。如果你先前選了不允許，請到 iOS「設定」App 的「隱私權與安全性」›「區域網路」中開啟。</li>
+                <li>點<strong>使用</strong>時，<strong>你的密碼</strong>會儲存到這台裝置的 iOS 鑰匙圈。刪除圖庫時，如果沒有其他圖庫使用相同的伺服器和帳號，Eagle Pocket 會嘗試移除已儲存的密碼。</li>
+                <li>圖庫同步期間，請<strong>保持 App 開啟</strong>。</li>
+                <li>你可以在<strong>設定 → 網路圖庫 → SMB 圖庫</strong>關閉這項功能。已加入的圖庫仍可從裝置上的副本打開，但關閉期間不會同步。</li>
+            </ul>
+
+            <h3 id="files-zero-images">透過「檔案」加入 NAS 上的圖庫後，為什麼顯示 0 張圖片？</h3>
+            <p><strong>狀況。</strong>你在「檔案」App 中連線到 NAS（SMB 伺服器），並在 Eagle Pocket 選擇了 <code>.library</code> 資料夾。圖庫可以打開，但同步後沒有任何圖片，App 顯示<strong>透過「檔案」找不到任何圖片</strong>。</p>
+            <p><strong>可能的原因。</strong>這可能是 iOS「檔案」搭配部分 SMB 伺服器時的已知問題：系統針對圖庫的圖片資料夾回傳了空白的列表，而且沒有回報任何錯誤，所以 App 看到的是「資料夾存在，但裡面沒有東西」。你的圖庫並未被更動，通常也完好無缺。確切原因可能因伺服器、NAS 系統版本與 iOS 版本而異，我們無法保證以下任何一種方法一定有效。</p>
+            <p><strong>你可以嘗試</strong></p>
+            <ol>
+                <li><strong>改用內建 SMB（Beta）重新加入圖庫。</strong>這是我們建議的做法。它會直接連線到伺服器，不經由「檔案」。步驟請見<a href="#built-in-smb">上一題</a>。</li>
+                <li><strong>重新連線。</strong>在「檔案」App 中中斷與伺服器的連線，重新連線後，回到 Eagle Pocket 點一下<strong>重試同步</strong>。</li>
+                <li><strong>請 NAS 管理員檢查 Samba 設定。</strong>已知在部分以 Samba 為基礎的伺服器上，將 <code>fruit:zero_file_id</code> 設為 <code>no</code> 會有幫助（這個選項屬於 <code>vfs_fruit</code> 模組）。它不一定適用於你的 NAS；修改伺服器設定前，請先確認管理員了解這項變更的影響。</li>
+                <li><strong>改用其他位置。</strong>將圖庫副本放在 iPhone／iPad 本機或 iCloud 雲碟，再從那裡加入。</li>
+            </ol>
+            <p><strong>還是不行？</strong>請<a href="#diagnostics-report">匯出診斷報告</a>並寄給我們。</p>
+            <p><strong>這表示我的圖庫真的是空的嗎？</strong>不一定。只有在「檔案」連續回傳空白列表且沒有錯誤，而圖庫本身並未標示為空白時，App 才會顯示這個說明。如果你的圖庫確實是空的，App 會顯示一般的<strong>空白圖庫</strong>狀態。</p>
+
+            <h3 id="sync-failed">圖庫沒有同步，或同步失敗了，該怎麼辦？</h3>
+            <p>同步無法完成時，裝置上原有的圖庫資料會保留下來。透過「檔案」或 SMB 加入的圖庫，主畫面會顯示<strong>同步失敗</strong>橫幅，並提供<strong>重試</strong>與<strong>查看詳細資訊</strong>。</p>
+            <ol>
+                <li>打開<strong>設定</strong>，查看<strong>同步</strong>區段。同步失敗後，這裡會顯示<strong>失敗階段</strong>（停在哪個步驟）、<strong>進度</strong>（進行到哪裡）、簡短的原因與錯誤代碼，以及<strong>上次成功同步</strong>的時間。</li>
+                <li>如果原因指出你可以排除的問題（例如裝置離線，或無法連上伺服器），請先處理，再點一下<strong>重試</strong>。</li>
+                <li>如果仍然失敗，請點<strong>立即同步⋯ → 完整重新同步</strong>。</li>
+                <li>Google 雲端硬碟圖庫請到<strong>設定 → Google 帳號</strong>確認仍在登入狀態。</li>
+                <li>NAS 上的圖庫請確認裝置與伺服器在同一個網路上。</li>
+                <li>如果以上都沒有幫助，請<a href="#diagnostics-report">匯出診斷報告</a>並寄給我們。</li>
+            </ol>
+
+            <h3 id="sync-resume">同步被中斷時會怎麼樣？</h3>
+            <p>同步需要 App 保持開啟。離開 App 之後，iOS 只會給它很短的時間繼續執行；時間一到，同步就會停在最後一個已儲存的步驟。</p>
+            <p>你不需要做任何事就能繼續。下次打開 Eagle Pocket 時，它會自動重新開始同步目前打開的圖庫，並盡量沿用已經儲存的進度，而不是從頭來過。第一次同步大型圖庫時，建議保持 App 開啟並接上電源，直到同步完成。</p>
+            <p>你也可以點<strong>停止</strong>自行中止同步，之後再從<strong>設定 → 同步 → 立即同步⋯</strong>重新開始。</p>
+
+            <h3 id="diagnostics-report">如何匯出診斷報告？</h3>
+            <ol>
+                <li>打開<strong>設定</strong>。</li>
+                <li>在<strong>同步</strong>區段點一下<strong>匯出診斷報告</strong>。</li>
+                <li>iOS 的分享選單會帶著一個小型文字檔打開。你可以用「郵件」寄出，或先儲存到「檔案」再附加到訊息中。</li>
+            </ol>
+            <p><strong>上次同步詳細資訊</strong>畫面也有同一個按鈕。報告會列出 App 與 iOS 的版本、每個圖庫的同步狀態與最近一次錯誤（以「Library 1」、「Library 2」表示），以及儲存在你裝置上的當機診斷資料摘要；不包含檔案名稱、路徑、圖庫名稱、伺服器位址、共享名稱、帳號或密碼。匯出的檔案只會在你選擇分享時離開裝置。自動診斷回報的運作方式請見<a href="../../privacypolicy/zh-hant/">隱私權政策</a>。</p>
+
+            <h3 id="presentation">如何以全螢幕展示圖片？</h3>
+            <p>打開資料夾或「全部」之類的列表，點一下工具列上的<strong>展示</strong>。若要從特定圖片開始，請按住該圖片並選擇<strong>從這裡開始展示</strong>。如果你先做了搜尋，就只會展示搜尋結果。</p>
+            <ul>
+                <li>左右滑動，或點一下螢幕的左側或右側，即可切換圖片。用兩指開合或點兩下可以縮放。</li>
+                <li>點一下螢幕中央可顯示控制項：<strong>上一項</strong>、<strong>播放幻燈片</strong>、<strong>下一項</strong>、幻燈片間隔（3 到 30 秒）、<strong>循環播放</strong>，以及<strong>說明文字</strong>（可另外開啟<strong>標籤</strong>與<strong>備註</strong>）。</li>
+                <li><strong>鎖定</strong>會隱藏控制項，避免有人不小心離開展示。要退出時，請在任意位置按住 2 秒，再選擇<strong>結束展示</strong>或<strong>解鎖控制項</strong>。</li>
+                <li>展示期間螢幕會保持喚醒。展示只會顯示圖片，影片與其他檔案會被略過。</li>
+            </ul>
+
+            <h3 id="offline">如何讓資料夾可以離線使用？</h3>
+            <p>打開資料夾，點一下工具列上的下載按鈕（圓圈中的向下箭頭）。選擇<strong>可離線使用：預覽圖</strong>可節省空間；選擇<strong>可離線使用：預覽圖與原始檔</strong>則會一併保留完整檔案。資料夾會顯示已下載的項目數量。</p>
+            <p>要釋放空間時，請在同一個選單中選擇<strong>移除離線內容</strong>，或打開<strong>設定 → 離線包</strong>。</p>
+
+            <h3 id="read-only">Eagle Pocket 會更動我的圖庫嗎？</h3>
+            <p>如果儲存服務提供者允許寫入，透過 <strong>Files</strong>（檔案）加入的圖庫支援匯入照片、修改評分、標籤與備註，以及刪除項目。這些變更會寫回圖庫資料夾。透過 <strong>Google 雲端硬碟（Beta）</strong>或 <strong>SMB（Beta）</strong> 加入的圖庫是唯讀的。</p>
+
+            <h3 id="clear-cache">如何清除快取？</h3>
+            <p>前往<strong>設定 → 儲存空間 → 清除快取</strong>。Eagle Pocket 會嘗試移除目前的下載檔案及指定的圖片快取。若清除失敗，本機可能留下檔案。App 會保留已匯入的記錄、Google 授權及獨立的復原副本。如果有舊版尚未同步的 Google 雲端硬碟變更，App 會阻止清除快取，以保護本機工作。如果使用 Google 雲端硬碟，請在清除快取後完成一次成功的同步，讓 App 能再次下載原始檔案。</p>
+
+            <h3 id="remove-library">登出、撤銷授權或刪除圖庫後會怎樣？</h3>
+            <p><strong>登出</strong>會結束 Google 雲端硬碟的連線工作階段，並保留已下載的資料。若要阻止後續授權存取，請到 <a href="https://myaccount.google.com/permissions">Google 帳戶設定</a>中移除 Eagle Pocket。先前下載的副本會留在裝置上。</p>
+            <p><strong>刪除圖庫</strong>會移除圖庫在 App 中的記錄，並嘗試移除目前的本機檔案。來源資料夾與 Google 授權仍會保留。刪除圖庫或 App 前，請先保存舊版未同步的工作。獨立的復原副本可能會保留到你刪除 App 為止。刪除 App 後，匯出的檔案以及系統或儲存服務備份可能仍然存在。詳見<a href="../../privacypolicy/zh-hant/">隱私權政策</a>。</p>
+
+            <hr>
+
+            <h2 id="contact">聯絡我們</h2>
+            <p>如果你有任何問題、意見或需要協助，歡迎與我們聯絡。遇到同步問題時，附上<a href="#diagnostics-report">診斷報告</a>會對我們很有幫助。</p>
+            <p><strong>電子郵件：</strong><a href="mailto:ankycheng@gmail.com">ankycheng@gmail.com</a></p>
+        </article>
+    </div>
+</body>
+</html>

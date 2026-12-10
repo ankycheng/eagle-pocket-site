@@ -7,6 +7,8 @@
 
     <title>Support — Eagle Pocket</title>
     <meta name="description" content="Eagle Pocket support and frequently asked questions.">
+    <link rel="alternate" hreflang="en" href="./">
+    <link rel="alternate" hreflang="zh-Hant" href="zh-hant/">
 
     <!-- Icons -->
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
@@ -19,7 +21,7 @@
     <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -54,41 +56,126 @@
     <div class="page-wrapper">
         <article class="page-content">
             <h1>Support</h1>
+            <p class="lang-switch"><strong>English</strong> · <a href="zh-hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a></p>
 
             <h2>Frequently Asked Questions</h2>
-
-            <h3>How do I open my Eagle library?</h3>
-            <p>Tap the library name in the top-left corner of the home screen, then tap <strong>Add Library</strong>. Use <strong>iOS Files</strong> to open a library from local storage, iCloud Drive, or a supported network/storage provider. These libraries may support editing and photo import when the provider allows writing.</p>
-
-            <h3>How do I connect Google Drive?</h3>
-            <p>When adding a library, select <strong>Google Drive</strong> as the source. Sign in and grant <strong>read-only</strong> Drive access. Browse folders under <strong>My Drive</strong> and choose your Eagle <strong>.library</strong> folder. The permission is a broad Drive read permission, not a Google-enforced grant limited to the selected folder; library content is downloaded from the folder you select.</p>
-            <p>The direct Google Drive integration does not upload, edit, move, or delete Drive files.</p>
-
-            <h3>Can I edit or import photos into a Google Drive library?</h3>
-            <p>Not through the direct Google Drive integration in the read-only release. Make changes with Eagle on your computer and allow the storage service to finish uploading them. After the first library sync, Eagle Pocket checks for updates about once per minute while the app is active and when you return to it, provided you are signed in. You can also start a sync manually. Changes appear after a successful sync; originals download when needed. Continuous background updates are not guaranteed by iOS. Editing and import remain available for supported libraries opened through iOS Files, subject to provider permissions.</p>
-            <p>Earlier Eagle Pocket versions could request Google Drive write access for import or editing. The read-only release will not reuse detected older write authorization and may ask you to remove it and reconnect.</p>
-
-            <h3>My library isn't syncing. What should I do?</h3>
-            <ol>
-                <li>Open <strong>Settings</strong> and check the <strong>Sync</strong> status.</li>
-                <li>Read the error shown under <strong>Settings → Sync</strong>. For Google Drive, check the connected account under <strong>Settings → Google Account</strong>; use <strong>Sign in to Google Drive</strong> or <strong>Reconnect Google Drive</strong> when needed.</li>
-                <li>Confirm that the account can open the actual library folder, and allow desktop uploads to finish. Ensure you have a stable internet connection.</li>
-                <li>After access or connectivity problems are resolved, use <strong>Sync Now… → Sync New &amp; Modified</strong>. Use <strong>Full Resync</strong> when you need to rebuild the local library from the source.</li>
-                <li>If Google blocks authorization or reports that the app is not approved for the account, reconnecting or a full resync cannot override that restriction. Contact support with the error message and app version, without sending credentials or private library files.</li>
-            </ol>
-            <p>A failed or interrupted Google Drive sync should be treated as incomplete; wait for a successful sync before expecting desktop changes to appear.</p>
-
-            <h3>How do I clear the cache?</h3>
-            <p><strong>Settings → Storage → Clear Cache</strong> attempts to remove active downloaded files and designated image caches; cleanup failures may leave local files. This does not clear all database records, Google authorization, or separate recovery copies left by earlier versions. Cache clearing is blocked when recorded pending Google Drive changes exist, to protect local work. This read-only release cannot upload changes left pending by an earlier write-enabled version. For Google Drive, run a successful sync after clearing the cache to rebuild local metadata and file mappings before downloading originals again.</p>
-
-            <h3>What happens when I sign out, revoke access, or delete a library?</h3>
-            <p><strong>Sign Out</strong> ends the connected app session but retains downloaded library data. To revoke the Google authorization itself, remove Eagle Pocket in your <a href="https://myaccount.google.com/permissions">Google Account settings</a>. Revocation prevents subsequent authorized Drive access but does not delete copies already downloaded.</p>
-            <p><strong>Delete Library</strong> removes the library's app database record and associated imported records and attempts to remove its active local file cache; it does not delete the source folder or revoke Google authorization. Save any unsynced local work from an earlier version before deleting a library or the app: this read-only release cannot first upload pending changes to Drive. If an earlier version left separate recovery copies, this release does not expire or provide an in-app purge for them, and neither Clear Cache nor Delete Library removes them. Deleting the app removes its local container; exported files and operating-system/provider backups may remain. See the <a href="../privacypolicy/">Privacy Policy</a> for details.</p>
+            <ul>
+                <li><a href="#add-library">How do I add my Eagle library?</a></li>
+                <li><a href="#google-drive">How do I connect Google Drive?</a></li>
+                <li><a href="#built-in-smb">How do I add a library on a NAS with built-in SMB (Beta)?</a></li>
+                <li><a href="#files-zero-images">Why does my library show 0 images after I add it from a NAS through Files?</a></li>
+                <li><a href="#sync-failed">My library isn't syncing, or a sync failed. What should I do?</a></li>
+                <li><a href="#sync-resume">What happens when a sync is interrupted?</a></li>
+                <li><a href="#diagnostics-report">How do I export a diagnostics report?</a></li>
+                <li><a href="#presentation">How do I present images full screen?</a></li>
+                <li><a href="#offline">How do I keep a folder available offline?</a></li>
+                <li><a href="#read-only">Can Eagle Pocket change my library?</a></li>
+                <li><a href="#clear-cache">How do I clear the cache?</a></li>
+                <li><a href="#remove-library">What happens when I sign out, revoke access, or delete a library?</a></li>
+            </ul>
 
             <hr>
 
-            <h2>Contact Us</h2>
-            <p>If you have questions, feedback, or need help, please reach out:</p>
+            <h3 id="add-library">How do I add my Eagle library?</h3>
+            <p>The first time you open the app, choose where your library is: <strong>Browse Files</strong>, <strong>Google Drive</strong> or <strong>SMB / NAS</strong>.</p>
+            <p>To add another library later:</p>
+            <ol>
+                <li>On the home screen, tap the button in the top-left corner (or swipe in from the left edge) to open the library list.</li>
+                <li>Tap the <strong>+</strong> button next to <strong>Libraries</strong>. The <strong>Add new library</strong> screen opens.</li>
+                <li>Choose a <strong>Source</strong>: <strong>Files</strong>, <strong>Google Drive (Beta)</strong> or <strong>SMB (Beta)</strong>.</li>
+                <li>Pick the library, then tap <strong>Import</strong>.</li>
+            </ol>
+            <p>With <strong>Files</strong>, tap <strong>Browse for Eagle Library</strong> and select the folder whose name ends with <code>.library</code>. It can be on your iPhone or iPad, in iCloud Drive, on an external drive, or on a network share that you have connected in the Files app. For slow external or network storage, leave <strong>Download images locally</strong> switched on.</p>
+
+            <h3 id="google-drive">How do I connect Google Drive?</h3>
+            <p>When adding a library, choose <strong>Google Drive (Beta)</strong> as the source. You will be asked to sign in with your Google account and grant read-only access. Eagle Pocket then lets you browse your Drive and select an Eagle library folder.</p>
+            <p>Google Drive support is in testing and is <strong>read-only</strong>: Eagle Pocket shows the library but does not import photos into it or change anything in your Drive.</p>
+            <p>The read permission covers files and folders your Google account can access. Eagle Pocket downloads library content from the folder you select. If you granted write access to an earlier version, you may be asked to remove that authorization and reconnect.</p>
+
+            <h3 id="built-in-smb">How do I add a library on a NAS with built-in SMB (Beta)?</h3>
+            <p>Built-in SMB connects from your device straight to your NAS or shared computer, without going through the Files app. It is a Beta feature and is switched on by default.</p>
+            <ol>
+                <li>Open <strong>Add new library</strong> (see above) and choose <strong>SMB (Beta)</strong> as the source. On first launch, choose <strong>SMB / NAS</strong>.</li>
+                <li>Tap <strong>SMB Library</strong> (<strong>Set up...</strong>).</li>
+                <li>Under <strong>Server</strong>, enter the server name or IP address, the port (leave it empty for the default, 445), the shared folder, and the library path inside that share, for example <code>Design/My.library</code>. You can also paste an address such as <code>smb://nas.local/Share/My.library</code> into the server field and the other fields are filled in for you.</li>
+                <li>Under <strong>Account</strong>, enter the user name and password for the server. A domain is optional.</li>
+                <li>Tap <strong>Test Connection</strong>. When it reports that an Eagle library was found at this path, tap <strong>Use</strong>, then <strong>Import</strong>.</li>
+            </ol>
+            <p>Good to know:</p>
+            <ul>
+                <li><strong>Read-only.</strong> Eagle Pocket only reads from the server and downloads a copy of the library to your device. It never changes files on the server. Where possible, sign in with an account that only has read access.</li>
+                <li><strong>Use a network you trust.</strong> The built-in connection supports SMB 2.0 and 2.1 only, it is not encrypted, and the server's replies are not verified. Shares that require encryption cannot be used.</li>
+                <li><strong>A user name and password are required.</strong> Guest access is not supported.</li>
+                <li><strong>Local network permission.</strong> iOS asks whether Eagle Pocket may find devices on your local network. If you declined, turn it on in the iOS Settings app under Privacy &amp; Security › Local Network.</li>
+                <li><strong>Your password</strong> is saved in the iOS Keychain on this device when you tap <strong>Use</strong>. When you delete the library, Eagle Pocket attempts to remove the saved password if no other library uses the same server and account.</li>
+                <li><strong>Keep the app open</strong> while a library is syncing.</li>
+                <li>You can switch the feature off under <strong>Settings → Network Libraries → SMB libraries</strong>. Libraries you already added still open from their copy on the device, but they do not sync while it is off.</li>
+            </ul>
+
+            <h3 id="files-zero-images">Why does my library show 0 images after I add it from a NAS through Files?</h3>
+            <p><strong>What you see.</strong> You connected to your NAS (an SMB server) in the Files app and picked the <code>.library</code> folder in Eagle Pocket. The library opens, but after syncing there are no images and the app says <strong>No images found through Files</strong>.</p>
+            <p><strong>What may be happening.</strong> This may be a known iOS Files issue with some SMB servers: iOS returns an empty list for the library's image folder without reporting an error, so the app sees a folder that exists but appears to contain nothing. Your library has not been changed, and it is usually intact. The exact cause can differ between servers, NAS software versions and iOS versions, so we cannot promise that any single step below will fix it.</p>
+            <p><strong>What you can try</strong></p>
+            <ol>
+                <li><strong>Add the library again with built-in SMB (Beta).</strong> This is the recommended workaround. It connects to the server directly instead of going through Files. See <a href="#built-in-smb">the steps above</a>.</li>
+                <li><strong>Reconnect.</strong> In the Files app, disconnect from the server, connect again, then return to Eagle Pocket and tap <strong>Retry Sync</strong>.</li>
+                <li><strong>Ask your NAS administrator to check a Samba setting.</strong> On some Samba-based servers, setting <code>fruit:zero_file_id</code> to <code>no</code> is known to help (the option belongs to the <code>vfs_fruit</code> module). It may not apply to your NAS; make sure the administrator understands the change before editing the server configuration.</li>
+                <li><strong>Use another location.</strong> Keep a copy of the library on the iPhone or iPad itself, or in iCloud Drive, and add it from there.</li>
+            </ol>
+            <p><strong>Still not working?</strong> <a href="#diagnostics-report">Export a diagnostics report</a> and send it to us.</p>
+            <p><strong>Does this mean my library is really empty?</strong> Not necessarily. The app shows this explanation only when Files repeatedly returns an empty list with no error and the library does not say that it is empty. A library that is genuinely empty shows the normal <strong>Empty library</strong> status instead.</p>
+
+            <h3 id="sync-failed">My library isn't syncing, or a sync failed. What should I do?</h3>
+            <p>When a sync cannot finish, the library you already have on the device is kept. For libraries added through Files or SMB, the home screen shows a <strong>Sync failed</strong> banner with <strong>Retry</strong> and <strong>View Details</strong>.</p>
+            <ol>
+                <li>Open <strong>Settings</strong> and look at the <strong>Sync</strong> section. After a failure it shows <strong>Failed at</strong> (the step that stopped), <strong>Progress</strong> (how far it got), a short reason with an error code, and the time of the <strong>Last successful sync</strong>.</li>
+                <li>Follow the reason if it names something you can fix (for example the device is offline, or the server cannot be reached), then tap <strong>Retry</strong>.</li>
+                <li>If it still fails, tap <strong>Sync Now... → Full Resync</strong>.</li>
+                <li>For Google Drive libraries, make sure you are still signed in under <strong>Settings → Google Account</strong>.</li>
+                <li>For libraries on a NAS, make sure the device is on the same network as the server.</li>
+                <li>If none of this helps, <a href="#diagnostics-report">export a diagnostics report</a> and send it to us.</li>
+            </ol>
+
+            <h3 id="sync-resume">What happens when a sync is interrupted?</h3>
+            <p>Syncing needs the app to be open. If you leave the app, iOS allows it only a short time to continue; after that the sync stops at the last step it saved.</p>
+            <p>You do not need to do anything to continue. The next time you open Eagle Pocket, it starts syncing the library you have open again by itself, and it reuses what it already saved where it can instead of starting from nothing. For a first sync of a large library, keep the app open and the device connected to power until it finishes.</p>
+            <p>You can also stop a sync yourself with <strong>Stop</strong> and start it again later from <strong>Settings → Sync → Sync Now...</strong>.</p>
+
+            <h3 id="diagnostics-report">How do I export a diagnostics report?</h3>
+            <ol>
+                <li>Open <strong>Settings</strong>.</li>
+                <li>In the <strong>Sync</strong> section, tap <strong>Export Diagnostics Report</strong>.</li>
+                <li>The iOS share sheet opens with a small text file. Send it by Mail, or save it to Files and attach it to your message.</li>
+            </ol>
+            <p>The same button is on the <strong>Last Sync Details</strong> screen. The report lists the app and iOS versions, the sync status and last error of each library (shown as "Library 1", "Library 2"), and a summary of crash diagnostics stored on your device. It contains no file names, paths, library names, server addresses, share names, accounts or passwords. The exported file leaves your device only when you share it. See the <a href="../privacypolicy/">Privacy Policy</a> for how automatic diagnostics work.</p>
+
+            <h3 id="presentation">How do I present images full screen?</h3>
+            <p>Open a folder or a list such as All, then tap <strong>Present</strong> in the toolbar. To start from a particular image, touch and hold it and choose <strong>Present from Here</strong>. If you searched first, only the search results are presented.</p>
+            <ul>
+                <li>Swipe, or tap the left or right side of the screen, to move between images. Pinch or double-tap to zoom.</li>
+                <li>Tap the middle of the screen for the controls: <strong>Previous</strong>, <strong>Play Slideshow</strong>, <strong>Next</strong>, the slideshow interval (3 to 30 seconds), <strong>Loop</strong>, and <strong>Caption</strong> with optional <strong>Tags</strong> and <strong>Notes</strong>.</li>
+                <li><strong>Lock</strong> hides the controls so that nobody leaves the presentation by accident. To exit, touch and hold anywhere for 2 seconds, then choose <strong>End Presentation</strong> or <strong>Unlock Controls</strong>.</li>
+                <li>The screen stays awake while you present. Presentations show images only; videos and other files are skipped.</li>
+            </ul>
+
+            <h3 id="offline">How do I keep a folder available offline?</h3>
+            <p>Open the folder and tap the download button (a downward arrow in a circle) in the toolbar. Choose <strong>Available Offline: Previews</strong> to save space, or <strong>Available Offline: Previews and Originals</strong> to keep the full files as well. The folder shows how many items have been downloaded.</p>
+            <p>To free the space again, choose <strong>Remove Offline</strong> from the same menu, or open <strong>Settings → Offline Packs</strong>.</p>
+
+            <h3 id="read-only">Can Eagle Pocket change my library?</h3>
+            <p>When your storage provider allows writing, libraries added through <strong>Files</strong> support photo imports, edits to ratings, tags and notes, and item deletion. Changes are written to the library folder. Libraries added through <strong>Google Drive (Beta)</strong> or <strong>SMB (Beta)</strong> are read-only.</p>
+
+            <h3 id="clear-cache">How do I clear the cache?</h3>
+            <p>Go to <strong>Settings → Storage → Clear Cache</strong>. Eagle Pocket attempts to remove active downloads and designated image caches. Cleanup errors can leave local files. The app keeps imported records, Google authorization, and separate recovery copies. If there are pending Google Drive changes from an earlier version, the app blocks cache clearing to protect that work. For Google Drive, complete a successful sync after clearing the cache so the app can download originals again.</p>
+
+            <h3 id="remove-library">What happens when I sign out, revoke access, or delete a library?</h3>
+            <p><strong>Sign Out</strong> ends your Google Drive session and keeps downloaded data. To stop future authorized access, remove Eagle Pocket in your <a href="https://myaccount.google.com/permissions">Google Account settings</a>. This leaves previously downloaded copies on the device.</p>
+            <p><strong>Delete Library</strong> removes the library's app records and attempts to remove its active local files, leaving the source folder and Google authorization in place. Save any unsynced work from an earlier version before deleting a library or the app. Separate recovery copies can remain until you delete the app. Exported files and system or provider backups can remain after app deletion. See the <a href="../privacypolicy/">Privacy Policy</a> for details.</p>
+
+            <hr>
+
+            <h2 id="contact">Contact Us</h2>
+            <p>If you have questions, feedback, or need help, please reach out. For sync problems, attaching a <a href="#diagnostics-report">diagnostics report</a> helps us a lot.</p>
             <p><strong>Email:</strong> <a href="mailto:ankycheng@gmail.com">ankycheng@gmail.com</a></p>
         </article>
     </div>
